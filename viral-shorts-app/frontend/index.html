@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viral Shorts App - Generador de Cortes Virales</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-bolt"></i>
+                <span>Viral Shorts</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-section="import">
+                    <i class="fas fa-download"></i>
+                    <span>Importar Video</span>
+                </a>
+                <a href="#" class="nav-item" data-section="analyze">
+                    <i class="fas fa-magic"></i>
+                    <span>Analizar & Cortar</span>
+                </a>
+                <a href="#" class="nav-item" data-section="subtitles">
+                    <i class="fas fa-closed-captioning"></i>
+                    <span>Subtítulos</span>
+                </a>
+                <a href="#" class="nav-item" data-section="publish">
+                    <i class="fas fa-share-alt"></i>
+                    <span>Publicar</span>
+                </a>
+                <a href="#" class="nav-item" data-section="library">
+                    <i class="fas fa-folder-open"></i>
+                    <span>Biblioteca</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="server-status">
+                    <span class="status-dot"></span>
+                    <span>Server: <strong id="serverStatus">Conectando...</strong></span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <h1 id="pageTitle">Importar Video desde YouTube</h1>
+                <div class="header-actions">
+                    <button class="btn btn-outline" onclick="checkServerHealth()">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                </div>
+            </header>
+
+            <!-- Sections -->
+            <div class="content-area">
+                <!-- Import Section -->
+                <section id="importSection" class="section active">
+                    <div class="import-card">
+                        <div class="import-header">
+                            <i class="fab fa-youtube"></i>
+                            <h2>Importar desde YouTube</h2>
+                            <p>Pega la URL del video de YouTube que quieres convertir en shorts virales</p>
+                        </div>
+                        <div class="import-form">
+                            <div class="input-group">
+                                <input type="text" id="youtubeUrl" placeholder="https://www.youtube.com/watch?v=..." />
+                                <button class="btn btn-primary" onclick="importVideo()">
+                                    <i class="fas fa-download"></i>
+                                    Importar
+                                </button>
+                            </div>
+                        </div>
+                        <div id="importProgress" class="progress-container" style="display: none;">
+                            <div class="progress-bar">
+                                <div class="progress-fill"></div>
+                            </div>
+                            <p class="progress-text">Descargando video...</p>
+                        </div>
+                        <div id="importResult" class="import-result" style="display: none;"></div>
+                    </div>
+
+                    <div class="recent-videos">
+                        <h3><i class="fas fa-history"></i> Videos Recientes</h3>
+                        <div id="videosList" class="videos-grid">
+                            <!-- Se llena dinámicamente -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Analyze Section -->
+                <section id="analyzeSection" class="section">
+                    <div class="analyze-container">
+                        <div class="video-selector">
+                            <label>Selecciona un video para analizar:</label>
+                            <select id="videoSelect" onchange="loadVideoInfo()">
+                                <option value="">-- Seleccionar video --</option>
+                            </select>
+                            <button class="btn btn-primary" onclick="analyzeVideo()">
+                                <i class="fas fa-wand-magic-sparkles"></i>
+                                Analizar Video
+                            </button>
+                        </div>
+
+                        <div id="analysisResults" class="analysis-results" style="display: none;">
+                            <div class="video-info">
+                                <h3>Información del Video</h3>
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                        <span class="label">Duración:</span>
+                                        <span class="value" id="videoDuration">-</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="label">Momentos detectados:</span>
+                                        <span class="value" id="momentsCount">-</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="moments-timeline">
+                                <h3>Momentos Virales Detectados</h3>
+                                <div id="momentsList" class="moments-list">
+                                    <!-- Se llena dinámicamente -->
+                                </div>
+                            </div>
+
+                            <div class="clip-settings">
+                                <h3>Configuración de Clips</h3>
+                                <div class="settings-grid">
+                                    <div class="setting-item">
+                                        <label>Duración del clip (segundos):</label>
+                                        <input type="number" id="clipDuration" value="30" min="15" max="60" />
+                                    </div>
+                                    <div class="setting-item">
+                                        <label>Cantidad máxima:</label>
+                                        <input type="number" id="maxClips" value="5" min="1" max="10" />
+                                    </div>
+                                </div>
+                                <button class="btn btn-success" onclick="generateClips()">
+                                    <i class="fas fa-scissors"></i>
+                                    Generar Clips
+                                </button>
+                            </div>
+
+                            <div id="clipsGenerated" class="clips-grid" style="display: none;">
+                                <!-- Clips generados -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Subtitles Section -->
+                <section id="subtitlesSection" class="section">
+                    <div class="subtitles-container">
+                        <div class="clip-selector">
+                            <label>Selecciona un clip para añadir subtítulos:</label>
+                            <select id="clipSelect">
+                                <option value="">-- Seleccionar clip --</option>
+                            </select>
+                        </div>
+
+                        <div class="subtitle-options">
+                            <div class="options-grid">
+                                <div class="option-item">
+                                    <label>Estilo de subtítulos:</label>
+                                    <select id="subtitleStyle">
+                                        <option value="default">Default (Blanco con borde negro)</option>
+                                        <option value="bold">Bold (Amarillo llamativo)</option>
+                                        <option value="neon">Neon (Cyan con rosa)</option>
+                                        <option value="minimal">Minimal (Simple blanco)</option>
+                                        <option value="karaoke">Karaoke (Con fondo)</option>
+                                    </select>
+                                </div>
+                                <div class="option-item">
+                                    <label>Idioma:</label>
+                                    <select id="subtitleLanguage">
+                                        <option value="es">Español</option>
+                                        <option value="en">English</option>
+                                        <option value="pt">Português</option>
+                                        <option value="fr">Français</option>
+                                        <option value="de">Deutsch</option>
+                                        <option value="it">Italiano</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" onclick="addSubtitles()">
+                                <i class="fas fa-magic"></i>
+                                Generar Subtítulos Automáticos
+                            </button>
+                        </div>
+
+                        <div id="subtitleProgress" class="progress-container" style="display: none;">
+                            <div class="progress-bar">
+                                <div class="progress-fill"></div>
+                            </div>
+                            <p class="progress-text">Transcribiendo audio y generando subtítulos...</p>
+                        </div>
+
+                        <div id="subtitleResult" class="subtitle-result" style="display: none;">
+                            <h3>Subtítulos Generados</h3>
+                            <div class="transcription-preview" id="transcriptionPreview"></div>
+                            <div class="result-actions">
+                                <button class="btn btn-success" onclick="downloadSubtitledVideo()">
+                                    <i class="fas fa-download"></i>
+                                    Descargar Video con Subtítulos
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Publish Section -->
+                <section id="publishSection" class="section">
+                    <div class="publish-container">
+                        <div class="publish-form">
+                            <div class="form-group">
+                                <label>Título:</label>
+                                <input type="text" id="postTitle" placeholder="Título atractivo para tu short" maxlength="100" />
+                            </div>
+                            <div class="form-group">
+                                <label>Descripción:</label>
+                                <textarea id="postDescription" rows="4" placeholder="Descripción del video..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Tags/Hashtags (separados por comas):</label>
+                                <input type="text" id="postTags" placeholder="viral, trending, shorts, reels" />
+                            </div>
+
+                            <div class="platform-selection">
+                                <label>Plataformas:</label>
+                                <div class="platforms-grid">
+                                    <label class="platform-card">
+                                        <input type="checkbox" name="platform" value="youtube" />
+                                        <div class="platform-icon youtube">
+                                            <i class="fab fa-youtube"></i>
+                                        </div>
+                                        <span>YouTube Shorts</span>
+                                    </label>
+                                    <label class="platform-card">
+                                        <input type="checkbox" name="platform" value="instagram" />
+                                        <div class="platform-icon instagram">
+                                            <i class="fab fa-instagram"></i>
+                                        </div>
+                                        <span>Instagram Reels</span>
+                                    </label>
+                                    <label class="platform-card">
+                                        <input type="checkbox" name="platform" value="tiktok" />
+                                        <div class="platform-icon tiktok">
+                                            <i class="fab fa-tiktok"></i>
+                                        </div>
+                                        <span>TikTok</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button class="btn btn-primary" onclick="publishVideo()">
+                                    <i class="fas fa-upload"></i>
+                                    Publicar Ahora
+                                </button>
+                                <button class="btn btn-outline" onclick="showScheduleModal()">
+                                    <i class="fas fa-clock"></i>
+                                    Programar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="publishResult" class="publish-result" style="display: none;"></div>
+                    </div>
+                </section>
+
+                <!-- Library Section -->
+                <section id="librarySection" class="section">
+                    <div class="library-container">
+                        <div class="library-tabs">
+                            <button class="tab-btn active" data-tab="videos">Videos Originales</button>
+                            <button class="tab-btn" data-tab="clips">Clips Generados</button>
+                        </div>
+
+                        <div id="videosTab" class="tab-content active">
+                            <div id="libraryVideos" class="library-grid">
+                                <!-- Videos originales -->
+                            </div>
+                        </div>
+
+                        <div id="clipsTab" class="tab-content">
+                            <div id="libraryClips" class="library-grid">
+                                <!-- Clips generados -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
