@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp ViewOnce Saver</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 320px;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: #f0f2f5;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #25D366;
+    }
+
+    .header h1 {
+      color: #25D366;
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .header p {
+      color: #666;
+      font-size: 12px;
+    }
+
+    .status-container {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .status-label {
+      font-weight: 600;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .status-indicator {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .status-active {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .status-inactive {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .toggle-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .toggle-btn.active {
+      background: #dc3545;
+      color: white;
+    }
+
+    .toggle-btn.active:hover {
+      background: #c82333;
+    }
+
+    .toggle-btn.inactive {
+      background: #25D366;
+      color: white;
+    }
+
+    .toggle-btn.inactive:hover {
+      background: #20bd5a;
+    }
+
+    .features {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .features h3 {
+      color: #333;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .feature-list {
+      list-style: none;
+    }
+
+    .feature-list li {
+      padding: 6px 0;
+      color: #555;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+    }
+
+    .feature-list li:before {
+      content: '✓';
+      color: #25D366;
+      font-weight: bold;
+      margin-right: 8px;
+    }
+
+    .stats {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .stats h3 {
+      color: #333;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .stat-value {
+      font-weight: 600;
+      color: #25D366;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #ddd;
+      font-size: 11px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>📸 ViewOnce Saver</h1>
+    <p>Para WhatsApp Web</p>
+  </div>
+
+  <div class="status-container">
+    <div class="status-row">
+      <span class="status-label">Estado:</span>
+      <span id="statusIndicator" class="status-indicator status-active">Activo</span>
+    </div>
+    <button id="toggleBtn" class="toggle-btn active">Desactivar Extensión</button>
+  </div>
+
+  <div class="features">
+    <h3>Características:</h3>
+    <ul class="feature-list">
+      <li>Descargar fotos de vista única</li>
+      <li>Descargar videos de vista única</li>
+      <li>Descargar audios de vista única</li>
+      <li>Detección automática</li>
+      <li>Botón de descarga rápido</li>
+      <li>Sin límites de visualización</li>
+    </ul>
+  </div>
+
+  <div class="stats">
+    <h3>Estadísticas:</h3>
+    <div class="stat-item">
+      <span>Archivos interceptados:</span>
+      <span id="interceptCount" class="stat-value">0</span>
+    </div>
+    <div class="stat-item">
+      <span>Última actividad:</span>
+      <span id="lastActivity" class="stat-value">--</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    v1.0.0 - Compatible con WhatsApp Web
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
