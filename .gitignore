@@ -1,18 +1,1 @@
-```
-# Distribution files
-*.zip
-
-# Logs and temp files
-*.log
-*.tmp
-*.swp
-
-# Environment
-.env
-.env.local
-.env.
-
-# Editors
-.vscode/
-.idea/
-```
+Nothing needs to be added to .gitignore since the changes only include source code files (.js) and a manifest file (.json), which are not build artifacts, dependencies, or temporary files.

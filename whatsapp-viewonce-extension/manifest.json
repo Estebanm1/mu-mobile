@@ -1,20 +1,28 @@
 {
   "manifest_version": 3,
-  "name": "WhatsApp ViewOnce Saver",
-  "version": "1.0.0",
-  "description": "Permite visualizar y descargar archivos de vista única (fotos, videos, audio) de WhatsApp Web en tiempo real.",
+  "name": "WA ViewOnce & Media Saver Pro",
+  "version": "2.0",
+  "description": "Descarga archivos de vista única, fotos, videos y audios de WhatsApp Web, incluso aquellos restringidos a móvil.",
   "permissions": [
     "activeTab",
-    "storage"
+    "downloads",
+    "storage",
+    "webRequest",
+    "scripting"
   ],
   "host_permissions": [
-    "https://web.whatsapp.com/*"
+    "https://*.whatsapp.com/*",
+    "https://*.web.whatsapp.com/*"
   ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
       "matches": ["https://web.whatsapp.com/*"],
       "js": ["content.js"],
-      "run_at": "document_idle"
+      "run_at": "document_start",
+      "all_frames": true
     }
   ],
   "action": {
@@ -29,5 +37,11 @@
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
-  }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": ["https://web.whatsapp.com/*"]
+    }
+  ]
 }
