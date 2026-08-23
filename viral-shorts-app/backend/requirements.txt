@@ -1,0 +1,10 @@
+Flask==3.0.0
+flask-cors==4.0.0
+yt-dlp==2024.1.16
+moviepy==1.0.3
+openai==1.12.0
+python-dotenv==1.0.0
+requests==2.31.0
+Pillow==10.2.0
+numpy==1.26.3
+whisper-timestamped==1.15.4
